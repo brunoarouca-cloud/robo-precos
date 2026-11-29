@@ -78,7 +78,7 @@ PRODUTOS = [
      ]},
     {"id": "LL14P", "categoria": "Lava-louças", "nome": "Electrolux LL14P Preta",
      "busca": "electrolux ll14p", "padrao": r"ll14p",
-     "preco_min": 2500, "preco_max": 7000, "alvo": 3500, "ref_6m": None,
+     "preco_min": 2500, "preco_max": 7000, "alvo": 3350, "ref_6m": None,
      "urls": [
         "https://www.casasbahia.com.br/lava-loucas-electrolux-14-servicos-preta-experience-com-funcao-higienizar-compras-ll14p/p/1570748139",
         "https://www.extra.com.br/lava-loucas-electrolux-14-servicos-preta-experience-com-funcao-higienizar-compras-ll14p/p/1570748139",
