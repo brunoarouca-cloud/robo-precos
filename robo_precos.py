@@ -65,39 +65,6 @@ EXCLUIR = ["usado", "recondicionado", "seminovo", "vitrine", "peça", "peças", 
 # preco_min/preco_max: faixa plausível. alvo: seu preço-alvo.
 # ref_6m (opcional): {"min": ..., "mediana": ...} tirados do Histórico de Preços do Zoom/Buscapé.
 PRODUTOS = [
-    # ---------- LAVA-LOUÇAS ELECTROLUX 14 SERVIÇOS ----------
-    {"id": "LL14X", "categoria": "Lava-louças", "nome": "Electrolux LL14X Inox (recomendado)",
-     "busca": "electrolux ll14x", "padrao": r"ll14x",
-     "preco_min": 2500, "preco_max": 7000, "alvo": 3800,
-     "ref_6m": None,  # ex.: {"min": 3599.00, "mediana": 4274.00}
-     "urls": [
-        "https://www.zoom.com.br/lava-loucas/lava-loucas-14-servicos-electrolux-ll14x-inox",
-        "https://www.buscape.com.br/lava-loucas/lava-loucas-14-servicos-electrolux-ll14x-inox",
-        "https://www.casasbahia.com.br/lava-loucas-electrolux-inox-com-14-servicos-07-programas-de-lavagem-e-funcao-higienizar-compras-ll14x/p/1518982555",
-        "https://www.extra.com.br/lava-loucas-electrolux-inox-com-14-servicos-07-programas-de-lavagem-e-funcao-higienizar-compras-ll14x/p/1518982555",
-     ]},
-    {"id": "LL14P", "categoria": "Lava-louças", "nome": "Electrolux LL14P Preta",
-     "busca": "electrolux ll14p", "padrao": r"ll14p",
-     "preco_min": 2500, "preco_max": 7000, "alvo": 3350, "ref_6m": None,
-     "urls": [
-        "https://www.casasbahia.com.br/lava-loucas-electrolux-14-servicos-preta-experience-com-funcao-higienizar-compras-ll14p/p/1570748139",
-        "https://www.extra.com.br/lava-loucas-electrolux-14-servicos-preta-experience-com-funcao-higienizar-compras-ll14p/p/1570748139",
-     ]},
-    {"id": "LL14B", "categoria": "Lava-louças", "nome": "Electrolux LL14B (custo-benefício)",
-     "busca": "electrolux ll14b", "padrao": r"ll14b",
-     "preco_min": 2000, "preco_max": 6000, "alvo": 2900, "ref_6m": None,
-     "urls": ["https://www.zoom.com.br/lava-loucas/lava-loucas-electrolux-14-servicos-com-funcao-higienizar-compras-ll14b"]},
-    {"id": "LP14E", "categoria": "Lava-louças", "nome": "Electrolux LP14E Preta",
-     "busca": "electrolux lp14e", "padrao": r"lp14e",
-     "preco_min": 2000, "preco_max": 6000, "alvo": 2900, "ref_6m": None,
-     "urls": ["https://www.zoom.com.br/lava-loucas/lava-loucas-14-servicos-electrolux-lp14e"]},
-    {"id": "LS14E", "categoria": "Lava-louças", "nome": "Electrolux LS14E Inox Lava & Seca",
-     "busca": "electrolux ls14e", "padrao": r"\bls14e\b",
-     "preco_min": 2000, "preco_max": 6500, "alvo": 3000, "ref_6m": None, "urls": []},
-    {"id": "LV14X", "categoria": "Lava-louças", "nome": "Electrolux LV14X Inox",
-     "busca": "electrolux lv14x", "padrao": r"lv14x",
-     "preco_min": 2500, "preco_max": 9000, "alvo": 4000, "ref_6m": None,
-     "urls": ["https://www.buscape.com.br/lava-loucas/lava-loucas-14-servicos-electrolux-lv14x-inox"]},
 
     # ---------- ROBÔ ASPIRADOR ----------
     {"id": "S40", "categoria": "Robô aspirador", "nome": "Xiaomi Robot Vacuum S40 (recomendado)",
@@ -112,34 +79,6 @@ PRODUTOS = [
         "https://www.kabum.com.br/produto/1003959/robo-aspiador-xiaomi-robot-vacuum-s40-pro-gb",
         "https://www.mibrasil.com.br/robo-aspirador-de-po-com-mop-giratorio-s40-pro-xiaomi-prin-p264742",
      ]},
-
-    # ---------- iPHONE (novo e lacrado; só 256GB e 512GB) ----------
-    # Cada capacidade é um item próprio (alvo e histórico separados); a busca na
-    # loja é feita uma vez só por modelo e reaproveitada pelas duas capacidades.
-    {"id": "IP17_256", "categoria": "iPhone", "nome": "iPhone 17 256GB",
-     "busca": "iphone 17", "lojas": LOJAS_CELULAR, "excluir": EXCLUIR_CELULAR,
-     "padrao": r"iphone\s?17(?!\d)(?!\s?(pro|air|plus|e\b))(?=.*\b256\s?gb)",
-     "preco_min": 4000, "preco_max": 9000, "alvo": 5100,
-     # estimativa: menor ~R$ 5.299 (Buscapé, nov/26); preço normal ~R$ 6.000
-     "ref_6m": {"min": 5299.00, "mediana": 6000.00},
-     "urls": ["https://www.buscape.com.br/celular/celular-apple-iphone-17-256gb",
-              "https://www.kabum.com.br/produto/1016330/iphone-17-256gb-preto"]},
-    {"id": "IP17_512", "categoria": "iPhone", "nome": "iPhone 17 512GB",
-     "busca": "iphone 17", "lojas": LOJAS_CELULAR, "excluir": EXCLUIR_CELULAR,
-     "padrao": r"iphone\s?17(?!\d)(?!\s?(pro|air|plus|e\b))(?=.*\b512\s?gb)",
-     "preco_min": 4800, "preco_max": 11000, "alvo": 6100, "ref_6m": None, "urls": []},
-    {"id": "IP17PM_256", "categoria": "iPhone", "nome": "iPhone 17 Pro Max 256GB",
-     "busca": "iphone 17 pro max", "lojas": LOJAS_CELULAR, "excluir": EXCLUIR_CELULAR,
-     "padrao": r"iphone\s?17\s?pro\s?max(?=.*\b256\s?gb)",
-     "preco_min": 6500, "preco_max": 15000, "alvo": 8000,
-     # estimativa: menor histórico ~R$ 8.150 (jul/26); ofertas típicas R$ 8.300–9.500
-     "ref_6m": {"min": 8150.00, "mediana": 8900.00},
-     "urls": ["https://www.buscape.com.br/celular/celular-apple-iphone-17-pro-max-256gb"]},
-    {"id": "IP16PM_256", "categoria": "iPhone", "nome": "iPhone 16 Pro Max 256GB",
-     "busca": "iphone 16 pro max", "lojas": LOJAS_CELULAR,
-     "excluir": EXCLUIR_CELULAR + ["usado"],
-     "padrao": r"iphone\s?16\s?pro\s?max(?=.*\b256\s?gb)",
-     "preco_min": 5000, "preco_max": 13000, "alvo": 6800, "ref_6m": None, "urls": []},
 ]
 
 
