@@ -88,16 +88,17 @@ PRODUTOS = [
 # Cada linha abaixo = 1 busca por consulta. Preço = ida e volta, por adulto, em reais.
 # alvo: None = usa o limite de baixo da "faixa típica" que o próprio Google calcula.
 VOO_BASE = {"categoria": "Passagem aérea", "origem": "GIG,SDU", "destino": "SSA",
-            "ida": "2027-01-31", "adultos": 1, "alvo": None}
+            "adultos": 1, "alvo": None}
+IDAS = ["2027-01-30", "2027-01-31", "2027-02-01"]
+VOLTAS = ["2027-02-09", "2027-02-10", "2027-02-11"]
 VOOS = [
-    dict(VOO_BASE, id="VOO_SSA_0902", volta="2027-02-09",
-         nome="Rio (GIG/SDU) ⇄ Salvador · ida 31/01 · volta 09/02/27"),
-    dict(VOO_BASE, id="VOO_SSA_1002", volta="2027-02-10",
-         nome="Rio (GIG/SDU) ⇄ Salvador · ida 31/01 · volta 10/02/27"),
-    dict(VOO_BASE, id="VOO_SSA_1102", volta="2027-02-11",
-         nome="Rio (GIG/SDU) ⇄ Salvador · ida 31/01 · volta 11/02/27"),
+    dict(VOO_BASE, id=f"VOO_SSA_{ida[8:]}{ida[5:7]}_{volta[8:]}{volta[5:7]}", ida=ida, volta=volta,
+         nome=f"Rio (GIG/SDU) ⇄ Salvador · ida {ida[8:]}/{ida[5:7]} · volta {volta[8:]}/{volta[5:7]}/27")
+    for ida in IDAS for volta in VOLTAS
 ]
-VOOS_INTERVALO_H = 12   # consulta voos a cada 12h (3 buscas x 2/dia ≈ 180/mês, dentro do grátis)
+# 9 combinações de datas = 9 buscas por consulta. Para caber no plano grátis do SerpApi
+# (250 buscas/mês), os voos são consultados a cada 36h (~20 consultas x 9 ≈ 180/mês).
+VOOS_INTERVALO_H = 36
 VOOS_LIMITE_MES = 230   # trava de segurança: nunca passa disso no mês
 
 RESUMO_HORA = 9         # resumo diário a partir das 9h (chega na 1ª varredura depois desse horário)
@@ -695,7 +696,7 @@ def coletar_voos(con, agora, alertas):
 # ------------------ resumo diário ------------------
 def _curto(p):
     if p in VOOS:
-        return f"Volta {p['volta'][8:]}/{p['volta'][5:7]}"
+        return f"Ida {p['ida'][8:]}/{p['ida'][5:7]} · volta {p['volta'][8:]}/{p['volta'][5:7]}"
     n = p["nome"].split(" (")[0]
     for a, b in (("Electrolux ", ""), ("Xiaomi Robot Vacuum ", "Xiaomi "), ("Lava & Seca", "L&S")):
         n = n.replace(a, b)
